@@ -1,0 +1,94 @@
+\chapter{Introducción}
+\label{ch:introduccion}
+
+\section{Problema: Ataques DoS y DDoS en Entornos Universitarios}
+
+Los portales web, sistemas integrados de matrícula y plataformas de aulas virtuales (LMS) de las universidades públicas operan bajo ventanas de demanda altamente concentradas y recursos de infraestructura limitados. Esta combinación convierte a los servicios académicos en objetivos críticos frente a ataques de Denegación de Servicio (DoS) y Denegación de Servicio Distribuido (DDoS), tanto de tipo volumétrico (inundaciones SYN, UDP, ICMP y amplificación DNS/NTP) como de capa de aplicación de baja tasa (\textit{Slowloris}), orientados a agotar sockets TCP y CPU sin disparar alertas volumétricas tradicionales.
+
+Los sistemas de defensa perimetral convencionales basados en firmas estáticas y umbrales fijos presentan tres limitaciones estructurales en el ámbito universitario: (a) incapacidad para reconocer variantes inéditas de día cero (\textit{Zero-Day}) que alteran su patrón estadístico; (b) elevada tasa de falsos positivos (FPR) durante picos legítimos de matrícula estudiantil, provocando bloqueos indebidos a usuarios reales; y (c) dependencia de equipamiento propietario de alto costo o controladores SDN especializados que superan la capacidad presupuestal de las oficinas de Tecnologías de la Información (OTIN) en universidades públicas.
+
+\section{Por Qué Analizar Flujos de Red con Aprendizaje Profundo}
+
+El análisis de tráfico basado en flujos estadísticos de capa de red y transporte (L3/L4) permite clasificar comportamiento malicioso sin inspeccionar el contenido cifrado del \textit{payload} (HTTPS/TLS), preservando la privacidad de los datos personales de estudiantes y docentes conforme a la Ley N.° 29733 del Perú. Al operar sobre ventanas deslizantes de $1\text{ s}$ y extraer $20$ características estadísticas independientes de la topología (eliminando direcciones IP y puertos efímeros), los modelos de aprendizaje profundo evitan el sobreajuste a la red de entrenamiento y aprenden representaciones discriminativas de forma automática, superando la ingeniería manual de reglas rígidas.
+
+\section{Por Qué Modelos Híbridos de Aprendizaje Profundo en Kernel Linux}
+
+Ninguna arquitectura neuronal aislada cubre simultáneamente las exigencias de precisión sobre ataques conocidos, detección de amenazas inéditas y ejecución de baja latencia en hardware convencional:
+\begin{itemize}[itemsep=3pt,topsep=3pt,parsep=0pt]
+    \item \textbf{Rama supervisada (\texttt{1D-CNN-LSTM}):} combina convoluciones unidimensionales para capturar correlaciones espaciales locales entre variables de flujo con memoria a corto y largo plazo (LSTM) para modelar la evolución temporal de ráfagas y ataques lentos.
+    \item \textbf{Rama no supervisada (Autocodificador):} entrenada exclusivamente con tráfico benigno para modelar el comportamiento normal de la red; ante variantes inéditas \textit{Zero-Day}, el error de reconstrucción se dispara sin requerir firmas ni etiquetas previas.
+    \item \textbf{Ejecución ligera y mitigación nativa en Linux:} exportar ambas ramas a \texttt{ONNX Runtime} permite inferencia en CPU convencional ($< 2.0\text{ ms}$ por flujo), mientras el acoplamiento con un umbral dinámico adaptativo y tablas hash \texttt{ipset} vinculadas a \texttt{iptables/NetfilterQueue} descarta paquetes maliciosos directamente en el espacio del kernel en tiempo constante $\mathcal{O}(1)$ sin degradar la Calidad de Servicio (QoS).
+\end{itemize}
+
+\section{Vacío en Revisiones Previas}
+
+Las revisiones sistemáticas y encuestas previas sobre detección de DDoS con aprendizaje profundo se concentran en la clasificación fuera de línea (\textit{offline}) sobre conjuntos de datos estáticos o en arquitecturas dependientes de controladores SDN propietarios. Persiste un vacío crítico de conocimiento respecto a tres dimensiones integradas: (1) la eficacia combinada de arquitecturas híbridas supervisadas y no supervisadas en escenarios ciegos \textit{Zero-Day}; (2) el control real de falsos positivos mediante umbralización dinámica móvil; y (3) la preparación operativa para desplegar un Sistema de Prevención de Intrusiones (IPS) activo en kernel Linux sobre servidores universitarios con preservación medible de QoS web.
+
+\section{Preguntas de Investigación, Comprobación FINER y Objetivos}
+
+\subsection{Pregunta Principal y Preguntas Específicas (PI1--PI6)}
+
+\noindent\textbf{Pregunta principal:} \textit{¿Qué eficacia, eficiencia computacional y robustez muestran los modelos híbridos de aprendizaje profundo aplicados a Sistemas de Prevención de Intrusiones (IPS) para detectar y mitigar ataques DoS y DDoS en tiempo real, en comparación con los enfoques clásicos, y qué nivel de preparación presentan para desplegarse en entornos universitarios?}
+
+\vspace{0.15cm}
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}C{1.2cm} L{6.9cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Código & \textbf{Pregunta Específica de Investigación} & \textbf{Dato Empírico que la Responde} \\
+\midrule
+PI1 & ¿Qué arquitecturas de aprendizaje profundo se han empleado en IPS/IDPS contra DoS y DDoS? & Tipo de red (CNN, LSTM, Bi-ALSTM, GRU, TCN, Autoencoder), hibridación y rol del actuador. \\
+\midrule
+PI2 & ¿Qué conjuntos de datos y selección de variables de flujo se utilizan? & Benchmarks (CICDDoS2019, CICIDS2017/18), depuración de rasgos y reserva \textit{Zero-Day}. \\
+\midrule
+PI3 & ¿Qué rendimiento predictivo logran frente a los modelos clásicos? & Exactitud, Precisión, Recall, F1-score y control de falsos positivos (FPR). \\
+\midrule
+PI4 & ¿Cuánto cuestan en latencia y recursos computacionales? & Latencia de inferencia (ms), ventana de análisis (s) y uso de CPU frente a GPU. \\
+\midrule
+PI5 & ¿Qué tan robustos son ante ataques inéditos \textit{Zero-Day} y ráfagas dinámicas? & Desempeño en clases ocultas y estabilidad de umbralización móvil. \\
+\midrule
+PI6 & ¿Qué factores facilitan o dificultan su despliegue en una universidad? & Puntaje en Matriz de Preparación (0--20), privacidad y acoplamiento en kernel Linux. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Comprobación FINER de la Pregunta de Investigación}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{2.8cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Criterio FINER & \textbf{Verificación en el Proyecto IPS Híbrido DoS/DDoS} \\
+\midrule
+Factible (F) & Existe volumen suficiente de artículos arbitrados (2020--2026) en IEEE Xplore, ScienceDirect y Lens.org ($1{,}036$ registros), además de repositorios públicos (CICDDoS2019 y CICIDS2017) y laboratorio Linux reproducible de 4 nodos. \\
+\midrule
+Interesante (I) & Resuelve la brecha práctica entre modelos académicos de alta exactitud y su puesta en operación real en puertas de enlace universitarias sin hardware propietario. \\
+\midrule
+Novedosa (N) & Articula una revisión sistemática PRISMA 2020 con una Matriz de Preparación Universitaria (0--20 puntos) y una arquitectura dual en CPU (\texttt{ONNX Runtime} + \texttt{NetfilterQueue/ipset}). \\
+\midrule
+Ética (E) & Cumple la Ley N.° 29733 al procesar únicamente metadatos de flujo L3/L4 en entorno local \textit{on-premise}, sin inspeccionar contenido ni realizar pruebas sobre redes en producción. \\
+\midrule
+Relevante (R) & Garantiza continuidad operativa ($\text{QoS} \ge 90\%$, éxito HTTP $\ge 98\%$) en servicios críticos de universidades públicas, entidades estatales, hospitales y PyMEs. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Objetivos de la Investigación}
+
+\noindent\textbf{Objetivo general:} Evaluar sistemáticamente la eficacia, eficiencia computacional, robustez \textit{Zero-Day} y preparación para el despliegue universitario de los Sistemas de Prevención de Intrusiones (IPS) basados en modelos híbridos de aprendizaje profundo frente a ataques DoS y DDoS, proponiendo una arquitectura operativa de bajo costo sobre kernel Linux.
+
+\noindent\textbf{Objetivos específicos:}
+\begin{enumerate}[itemsep=3pt,topsep=3pt,parsep=0pt]
+    \item \textbf{OE1 (PI1):} Identificar y clasificar las arquitecturas de aprendizaje profundo y mecanismos de mitigación empleados en IPS/IDPS contra ataques DoS y DDoS entre 2020 y 2026.
+    \item \textbf{OE2 (PI2):} Analizar los conjuntos de datos, variables de flujo y esquemas de partición utilizados para validar detección conocida y variantes \textit{Zero-Day}.
+    \item \textbf{OE3 (PI3):} Comparar el rendimiento predictivo (exactitud, F1-score y FPR) de los modelos profundos frente a los clasificadores clásicos de aprendizaje automático.
+    \item \textbf{OE4 (PI4):} Cuantificar los costos computacionales (latencia de inferencia, tiempo de mitigación y requerimientos de hardware CPU/GPU) reportados en la literatura.
+    \item \textbf{OE5 (PI5):} Examinar la robustez de los modelos frente a ataques inéditos \textit{Zero-Day} y el impacto de los umbrales dinámicos adaptativos en el control de falsos positivos.
+    \item \textbf{OE6 (PI6):} Evaluar la preparación para el despliegue en entornos universitarios mediante una matriz estandarizada (0--20 puntos) y formular una arquitectura Linux desplegable en la UNAP.
+\end{enumerate}

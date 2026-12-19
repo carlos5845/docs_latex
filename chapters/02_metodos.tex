@@ -1,0 +1,179 @@
+\chapter{Métodos}
+\label{ch:metodos}
+
+\section{Protocolo y Registro}
+
+La revisión sistemática se diseñó y ejecutó siguiendo las guías metodológicas para ingeniería de software de Kitchenham y Charters (2007) y los lineamientos de la declaración PRISMA 2020 (Page et al., 2021). Antes de ejecutar las búsquedas bibliográficas se formalizó el protocolo operativo en la matriz maestra auditable \texttt{Matriz\_Cribado\_PRISMA\_IPS\_DL\_Revisor1\_v8.xlsx} (hojas \texttt{GUIA}, \texttt{CRITERIOS} y \texttt{RESUMEN\_PRISMA}), fijando \textit{a priori} las preguntas \texttt{PICOC}, los criterios de elegibilidad \texttt{I01--I06} y \texttt{EX01--EX07}, las cadenas booleanas exactas, la rúbrica de calidad \texttt{QA1--QA6}, el semáforo de riesgo de sesgo \texttt{C1--C10} y la Matriz de Preparación Universitaria.
+
+\section{Marco PICOC}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.3cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Componente PICOC & \textbf{Especificación Operativa en la Revisión} \\
+\midrule
+P $\cdot$ Población & Estudios experimentales que abordan la detección temprana y prevención/mitigación automatizada de ataques DoS y DDoS sobre flujos o paquetes de red IPv4/IoT/Cloud. \\
+\midrule
+I $\cdot$ Intervención & Sistemas de Prevención de Intrusiones (IPS/IDPS) basados en modelos de aprendizaje profundo: híbridos (\texttt{1D-CNN-LSTM}), secuenciales (LSTM, Bi-ALSTM, GRU, TCN) y no supervisados (Autocodificador). \\
+\midrule
+C $\cdot$ Comparación & Clasificadores clásicos de aprendizaje automático (Random Forest, SVM, Naive Bayes, SMO, árboles de decisión), modelos profundos individuales y umbrales/firmas estáticas. \\
+\midrule
+O $\cdot$ Resultados & \textbf{Primarios:} Exactitud, Precisión, Recall, F1-score y detección de variantes \textit{Zero-Day}. \textbf{Secundarios:} Tasa de falsos positivos ($\text{FPR} < 1.5\%$), latencia de inferencia ($< 2.0\text{ ms}$), tiempo de mitigación ($< 3.0\text{ s}$) y preservación de Calidad de Servicio ($\text{QoS} \ge 90\%$). \\
+\midrule
+C $\cdot$ Contexto & Servidores web y puertas de enlace (\textit{gateways}) perimetrales en entornos institucionales y universitarios sobre servidores Linux estándar (Ubuntu Server LTS). \\
+\midrule
+S $\cdot$ Diseño & Artículos originales en revistas arbitradas (\textit{Journal Articles}, 2020--2026) con validación empírica en datasets estándar (CICDDoS2019, CICIDS2017/18) o bancos de prueba operativos. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Criterios de Elegibilidad (I01--I06 y EX01--EX07)}
+
+Los criterios de inclusión (\texttt{I01--I06}) y códigos de exclusión (\texttt{EX01--EX07}) aplicados de forma uniforme en la hoja \texttt{CRITERIOS} de \texttt{Matriz\_Cribado\_PRISMA\_IPS\_DL\_Revisor1\_v8.xlsx} se detallan a continuación:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}C{1.1cm} >{\bfseries}L{2.8cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Código & Dimensión & \textbf{Criterio Operativo de Inclusión} \\
+\midrule
+I01 & Objetivo & Estudia detección temprana y prevención/mitigación automatizada de ataques DoS y DDoS mediante un enfoque IPS/IDPS. \\
+\midrule
+I02 & Arquitectura & Utiliza modelos de aprendizaje profundo (CNN, LSTM, Bi-ALSTM, GRU, Autoencoder o TCN) como motor de inferencia. \\
+\midrule
+I03 & Unidad de análisis & Evalúa flujos o paquetes de red IPv4/IoT/Cloud en entornos perimetrales o virtualizados (sin depender exclusivamente de SDN propietario). \\
+\midrule
+I04 & Evidencia empírica & Proporciona evaluación experimental con datasets estándar (CICDDoS2019, CICIDS2017/18, UNSW-NB15) o bancos de prueba operativos. \\
+\midrule
+I05 & Período & Fecha de publicación comprendida entre enero de 2020 y noviembre de 2026 (2020--2026). \\
+\midrule
+I06 & Tipo y ámbito & Artículos originales de investigación en revistas arbitradas (\textit{Journal Articles}) indexadas en IEEE Xplore, ScienceDirect y Lens.org. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{0.15cm}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}C{1.1cm} >{\bfseries}L{3.1cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Código & Motivo de Exclusión & \textbf{Regla Operativa de Aplicación} \\
+\midrule
+EX01 & Sin Deep Learning & El estudio no utiliza aprendizaje profundo en la propuesta evaluada (solo firmas estáticas o aprendizaje automático clásico). \\
+\midrule
+EX02 & Fuera de DoS/DDoS o IPS & No aborda ataques DoS/DDoS ni incorpora mecanismos de prevención o mitigación activa. \\
+\midrule
+EX03 & Sin evidencia primaria & Artículo de revisión, encuesta (\textit{survey}), taxonomía o editorial sin validación experimental propia. \\
+\midrule
+EX04 & Fuera de fecha & Publicación anterior a enero de 2020 o fuera del rango admisible 2020--2026. \\
+\midrule
+EX05 & Fuente no elegible & Tipo documental distinto a artículo de revista arbitrada (\textit{Journal Article}). \\
+\midrule
+EX06 & Información insuficiente & Metadatos o resumen incompletos que impiden comprobar elegibilidad técnica (distinto de texto no recuperado). \\
+\midrule
+EX07 & Otro motivo especificado & Dependencia exclusiva de controladores SDN propietarios o menor pertinencia frente a un prototipo IPS desplegable en Linux. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Fuentes de Información y Estrategia de Búsqueda}
+
+La búsqueda sistemática se ejecutó el \textbf{18 de noviembre de 2026} sobre tres bases científicas especializadas en ingeniería, redes y ciberseguridad: \textbf{IEEE Xplore}, \textbf{ScienceDirect} y \textbf{Lens.org} (\textit{Scholarly Works}). Se estructuraron tres bloques conceptuales en inglés unidos por \texttt{OR} internamente y combinados mediante \texttt{AND}:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}C{1.2cm} >{\bfseries}L{2.8cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Bloque & Concepto & \textbf{Términos y Sinónimos (Unidos con \texttt{OR})} \\
+\midrule
+1 & IPS / Mitigación & \texttt{"Intrusion Prevention"}, \texttt{"Intrusion Prevention System"}, \texttt{"IPS"}, \texttt{"IDPS"}, \texttt{"Mitigation"}, \texttt{"Prevention"}, \texttt{"Blocking"}, \texttt{"Real-time"} \\
+\midrule
+2 & Ataques DoS / DDoS & \texttt{"DoS"}, \texttt{"DDoS"}, \texttt{"Denial of Service"} \\
+\midrule
+3 & Aprendizaje Profundo & \texttt{"Deep Learning"}, \texttt{"Convolutional Neural Network"}, \texttt{"CNN"}, \texttt{"LSTM"}, \texttt{"Autoencoder"}, \texttt{"Neural Network"} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Las cadenas booleanas exactas, filtros aplicados y conteos exportados por base de datos constan íntegros en el \textbf{Anexo A}.
+
+\section{Proceso de Selección y Trazabilidad}
+
+El cribado se ejecutó en dos pasadas secuenciales sobre los $1{,}036$ registros exportados:
+\begin{enumerate}[itemsep=3pt,topsep=3pt,parsep=0pt]
+    \item \textbf{Deduplicación previa:} eliminación exacta por DOI y título normalizado en la hoja \nolinkurl{CRIBADO_DUPLICADOS}, retirando $37$ duplicados (IEEE Xplore: $0$; ScienceDirect: $0$; Lens.org: $37$) y dejando $999$ registros únicos ($100$, $100$ y $799$, respectivamente).
+    \item \textbf{Primera pasada (título y resumen):} evaluación de los $999$ registros únicos asignando un código explícito \texttt{EX01--EX07} a cada exclusión; ante duda razonable (\textit{Dudoso}), el registro se promovió a lectura completa para evitar descartes prematuros.
+    \item \textbf{Segunda pasada (texto completo):} recuperación de PDFs de los $15$ registros elegibles, contabilizando aparte los informes no recuperados (\texttt{NR-01} y \texttt{NR-02}) y evaluando los $13$ PDFs recuperados mediante la rúbrica \texttt{QA1--QA6}.
+\end{enumerate}
+
+\begin{guiabox}{Nota Metodológica sobre Revisor Único Auditado}
+Debido a la naturaleza individual del proyecto de tesis, la selección y extracción fueron ejecutadas por un revisor único (\textbf{Revisor 1}) bajo supervisión metodológica del asesor Ing. Lenin Huayta Flores. En lugar del coeficiente kappa de Cohen entre dos revisores independientes, la reproducibilidad se garantiza mediante trazabilidad auditada fila por fila (\texttt{R0001}--\texttt{R1036}) con justificación explícita de cada decisión en \texttt{Matriz\_Cribado\_PRISMA\_IPS\_DL\_Revisor1\_v8.xlsx}.
+\end{guiabox}
+
+\section{Extracción de Datos y Regla NR}
+
+De cada estudio incluido se extrajeron datos estandarizados en cinco bloques (\textbf{Bloques A--E}, detallados en el \textbf{Anexo C}): (A) identificación bibliográfica y DOI verificado; (B) arquitectura neuronal y mecanismo de hibridación; (C) conjuntos de datos, rasgos de flujo y partición \textit{Zero-Day}; (D) métricas predictivas primarias y secundarias (exactitud, F1, FPR, latencia, recursos CPU/GPU y QoS); y (E) mecanismo de mitigación activa y viabilidad en Linux.
+
+\noindent\textbf{Regla estricta \texttt{NR} (No Reportado):} Cuando un artículo primario omite una métrica operativa (latencia de inferencia, tamaño del modelo o tasa de falsos positivos), dicha celda se registra explícitamente como \textbf{\texttt{NR}} sin inferir ni extrapolar cifras no declaradas por los autores.
+
+\section{Evaluación de Calidad (QA1--QA6) y Riesgo de Sesgo (C1--C10)}
+
+La calidad metodológica de los $13$ textos completos recuperados se calificó con dos instrumentos complementarios:
+\begin{itemize}[itemsep=3pt,topsep=3pt,parsep=0pt]
+    \item \textbf{Rúbrica operativa \texttt{QA1--QA6} (máx. $6.0$ puntos, punto de corte $\ge 5.0$):} evalúa alineación IPS DoS/DDoS (\texttt{QA1}), solidez de la arquitectura profunda (\texttt{QA2}), aplicabilidad perimetral sin SDN propietario (\texttt{QA3}), rigor experimental (\texttt{QA4}), actualidad 2022--2026 (\texttt{QA5}) y rigor editorial en revistas arbitradas (\texttt{QA6}).
+    \item \textbf{Lista de riesgo de sesgo \texttt{C1--C10} (máx. $10.0$ puntos, inspirada en Kitchenham y PROBAST):} califica cada ítem con Sí $= 1.0$, Parcial $= 0.5$ o No $= 0.0$, clasificando cada estudio en semáforo: \textbf{Verde ($8.0\text{--}10.0$)} Riesgo Bajo, \textbf{Amarillo ($5.0\text{--}7.5$)} Algunas Preocupaciones y \textbf{Rojo ($< 5.0$)} Riesgo Alto.
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}C{1.0cm} L{8.6cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Código & \textbf{Pregunta de Verificación de Sesgo (C1--C10)} & \textbf{Sesgo que Previene} \\
+\midrule
+C1 & ¿Se describe el dataset (fuente, tamaño, fecha) y es público? & Datos opacos o inverificables \\
+C2 & ¿Se evitó fuga de muestras o dominios entre entrenamiento y prueba? & Fuga de datos que infla métricas \\
+C3 & ¿Se probó con ataques más recientes o clases \textit{Zero-Day} ocultas? & Sobreestimación en entorno real \\
+C4 & ¿Se informa y gestiona el desbalance entre tráfico benigno y ataque? & Métricas engañosas \\
+C5 & ¿Se compara con modelos clásicos usando los mismos datos? & Comparaciones injustas \\
+C6 & ¿Se reportan varias métricas (F1, precisión, recall, FPR, no solo exactitud)? & Ocultamiento de falsos positivos \\
+C7 & ¿Existe validación cruzada, repeticiones o análisis estadístico? & Resultados atribuibles al azar \\
+C8 & ¿Se publica el código o el detalle suficiente para reproducirlo? & Falta de reproducibilidad \\
+C9 & ¿Se evalúa con tráfico de otra fuente, ráfagas o escenarios adversos? & Fragilidad y baja robustez \\
+C10 & ¿Se reportan latencia de respuesta o consumo de cómputo (CPU/GPU)? & Modelos inaplicables en producción \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Método de Síntesis (SWiM)}
+
+La factibilidad de metaanálisis se verificó mediante tres criterios previos (\textbf{Matriz M1}): comparabilidad de métricas, homogeneidad de datasets/particiones y disponibilidad de $\ge 3$ estudios homogéneos. Ante la heterogeneidad estructural entre repositorios y escenarios, se aplicó síntesis narrativa temática siguiendo la guía \textit{SWiM} (Campbell et al., 2020), complementada con estadística descriptiva no paramétrica (mediana y rango, \textbf{Matriz M2}), síntesis integrada por cada \texttt{PI1--PI6} (\textbf{Matriz M3}), tabla de contradicciones (\textbf{Matriz M4a}) y lagunas del conocimiento (\textbf{Matriz M4b}).
+
+\section{Certeza de la Evidencia (GRADE Adaptado)}
+
+La confianza en cada hallazgo clave se graduó mediante un enfoque \textit{GRADE} adaptado a ingeniería de software (\textbf{Matriz M5}): partiendo de certeza \textbf{ALTA} para experimentos controlados consistentes, degradando un nivel ante limitaciones de riesgo de sesgo, inconsistencia entre estudios, evidencia indirecta respecto al contexto universitario o número reducido de estudios primarios, sin inflar la certeza cuando la evidencia es escasa.
+
+\section{Método de Evaluación de Preparación para el Despliegue Universitario}
+
+Para vincular la evidencia sistemática con la realidad operativa de una universidad pública peruana se aplicó una \textbf{Matriz de Preparación Universitaria} de $10$ criterios prácticos puntuados de $0$ (no cumple o \texttt{NR}), $1$ (cumple parcialmente) a $2$ (cumple plenamente), sobre un máximo de $20$ puntos:
+\begin{itemize}[itemsep=2pt,topsep=2pt,parsep=0pt]
+    \item \textbf{16 a 20 puntos:} Listo para un despliegue piloto controlado en la universidad.
+    \item \textbf{10 a 15 puntos:} Requiere ajustes técnicos u operativos antes de desplegarse.
+    \item \textbf{Menos de 10 puntos:} Aún no está preparado (valor estrictamente experimental).
+\end{itemize}
+Bajo la regla \textbf{\texttt{NR = 0}}, cualquier criterio no reportado en los estudios previos recibe $0$ puntos, evitando asumir viabilidad operativa sin evidencia empírica.

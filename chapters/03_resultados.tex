@@ -1,0 +1,282 @@
+\chapter{Resultados de la Revisión}
+\label{ch:resultados}
+
+\section{Selección de Estudios y Diagrama PRISMA 2020}
+
+La búsqueda ejecutada el 18 de noviembre de 2026 recuperó $1{,}036$ registros en las tres bases seleccionadas (IEEE Xplore: $100$ exportados de $220$ hallados; ScienceDirect: $100$ exportados de $415$ hallados; Lens.org: $836$ exportados). La deduplicación exacta eliminó $37$ registros duplicados (IEEE Xplore: $0$; ScienceDirect: $0$; Lens.org: $37$), resultando en $999$ registros únicos cribados por título y resumen ($100$ en IEEE Xplore, $100$ en ScienceDirect y $799$ en Lens.org).
+
+Durante la primera pasada se excluyeron $984$ registros por criterios \texttt{EX01--EX07}, promoviendo $15$ informes elegibles a recuperación de texto completo. De estos $15$ informes, $2$ no pudieron recuperarse por restricción editorial comercial (\texttt{NR-01 R0149} y \texttt{NR-02 R0195} en ScienceDirect), $3$ fueron excluidos tras lectura completa por obtener puntaje $\text{QA} < 5.0$ (\texttt{EXC-01}, \texttt{EXC-02} y \texttt{EXC-03}), y \textbf{10 estudios primarios} (\texttt{ART-01} a \texttt{ART-10}, equivalentes al \textbf{1.00\%} de los $999$ registros únicos cribados) fueron incluidos en la síntesis final.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.35cm} Y C{1.6cm}@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Etapa PRISMA 2020 & \textbf{Descripción del Conteo Oficial Auditado (\texttt{Revisor1\_v8.xlsx})} & \textbf{N} \\
+\midrule
+IDENTIFICACIÓN & Registros identificados y exportados (IEEE: 100, ScienceDirect: 100, Lens.org: 836) & 1,036 \\
+IDENTIFICACIÓN & Duplicados eliminados antes del cribado (IEEE: 0, ScienceDirect: 0, Lens.org: 37) & 37 \\
+\midrule
+CRIBADO & Registros únicos cribados por título y resumen (IEEE: 100, SD: 100, Lens: 799) & 999 \\
+CRIBADO & Excluidos en título/resumen (EX01: 267, EX02: 392, EX03: 177, EX04: 2, EX06: 4, EX07: 142) & 984 \\
+\midrule
+ELEGIBILIDAD & Informes buscados para recuperación a texto completo & 15 \\
+ELEGIBILIDAD & Informes no recuperados por restricción comercial (\texttt{NR-01 R0149}, \texttt{NR-02 R0195}) & 2 \\
+ELEGIBILIDAD & Informes evaluados a texto completo (PDF completo leído) & 13 \\
+ELEGIBILIDAD & Excluidos tras lectura completa por $\text{QA} < 5.0$ (\texttt{EXC-01}, \texttt{EXC-02}, \texttt{EXC-03}) & 3 \\
+\midrule
+INCLUSIÓN & Estudios primarios incluidos (\texttt{ART-01} a \texttt{ART-10}; \textbf{1.00\%} de 999 únicos) & \textbf{10} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{0.2cm}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_prisma_2020.png}
+\captionof{figure}{Diagrama de flujo PRISMA 2020 consolidado de la revisión sistemática ($n = 1{,}036 \rightarrow n = 10$; calidad media QA: $5.40 / 6.00$, $90.0\%$).}
+\label{fig:prisma2020}
+\end{minipage}
+\end{center}
+
+\section{Características de los Estudios Incluidos}
+
+La tabla maestra sintetiza los $10$ estudios primarios incluidos (\texttt{ART-01} a \texttt{ART-10}), aplicando de forma estricta la marca \textbf{\texttt{NR}} (No Reportado) cuando el artículo no declara latencia de inferencia, tasa de falsos positivos (FPR) o métricas de QoS web.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{longtable}{@{}>{\bfseries}C{1.15cm} L{2.4cm} L{2.85cm} L{2.5cm} L{2.3cm} L{\dimexpr\linewidth-11.2cm-10\tabcolsep\relax}@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+ID & \textbf{Autor (Año)} & \textbf{Modelo / Arquitectura} & \textbf{Dataset / Entorno} & \textbf{Latencia / FPR} & \textbf{Resultados y Hallazgo Clave} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{outermarginbgcolor}
+ID & \textbf{Autor (Año)} & \textbf{Modelo / Arquitectura} & \textbf{Dataset / Entorno} & \textbf{Latencia / FPR} & \textbf{Resultados y Hallazgo Clave} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+ART-01 & Cañola Garcia \& Blandon (2022) & Deep Feed-Forward NN (\textit{Dique}) & CICDDoS2019 + 7 ataques en vivo (Linux) & Tiempo real en vivo / FPR: \texttt{NR} & 99.40\% Exactitud; bloqueo activo sin cortar tráfico válido. \\
+\midrule
+ART-02 & Minhas et al. (2025) & F-OSFA: CNN + Árboles + Autoencoder & CICDDoS2019 + CICIDS2017 & Inferencia ligera / FPR: \texttt{NR} & 99.72\% (2019), 99.96\% (2017), 96.77\% en \textit{Zero-Day}. \\
+\midrule
+ART-03 & Akhi et al. (2025) & TCN + Umbral Dinámico Adaptativo & MQTT/UDP (Cooja y ns-3) & Ventana 5 s / FPR: 0.00\% & 99.98\%--99.99\% Exactitud; 95\% mitigación sin bloqueos erróneos. \\
+\midrule
+ART-04 & Yao et al. (2022) & PCA + Deep CNN compacta & Anomalías DoS en WSN & Baja latencia / FPR: \texttt{NR} & Supera a CNN convencional con mínima memoria en CPU/embebido. \\
+\midrule
+ART-05 & Liu \& Patras (2022) & NetSentry: Bi-ALSTM & Validación cruzada (2 datasets) & Detección incipiente / FPR: \texttt{NR} & $+33\%$ F1-score vs. estado del arte ante ráfagas tempranas. \\
+\midrule
+ART-06 & Aydın et al. (2022) & LSTM-CLOUD (2 módulos) & CICDDoS2019 (Cloud) & Latencia: \texttt{NR} / FPR: \texttt{NR} & 99.83\% Exactitud; reduce la ventana de exposición en nube. \\
+\midrule
+ART-07 & Habiba et al. (2023) & Edge Intelligence IPS & Datasets estándar IoT-Cloud & Latencia: \texttt{NR} / FPR: \texttt{NR} & Hasta 99.99\% Exactitud en puerta de enlace perimetral. \\
+\midrule
+ART-08 & Rehman et al. (2021) & DIDDOS: GRU & CICDDoS2019 (reflexión y explot.) & Latencia: \texttt{NR} / FPR: \texttt{NR} & 99.69\% (reflexión) y 99.94\% (explotación) con baja complejidad. \\
+\midrule
+ART-09 & Jayakrishna \& Prasanth (2025) & VANET-DDoSNet++ (CNN-LSTM + Atención) & CICDDoS2019 dinámico & Tiempo real simulado / FP reducidos & 99.18\% Exactitud; reducción significativa de FP/FN en entorno móvil. \\
+\midrule
+ART-10 & Kaliyaperumal et al. (2024) & Deep Autoencoder + OCSVM + DBSCAN & CICIDS2017 + CSE-CIC-IDS2018 & Latencia: \texttt{NR} / FPR: \texttt{NR} & $> 98.00\%$ Exactitud entrenando exclusivamente con tráfico benigno. \\
+\bottomrule
+\end{longtable}
+}
+
+\section{Evaluación de Calidad (QA1--QA6) y Riesgo de Sesgo (C1--C10)}
+
+Conforme a la hoja \nolinkurl{CALIFICACION_INCLUIDOS} de \nolinkurl{Matriz_Cribado_PRISMA_IPS_DL_Revisor1_v8.xlsx}, los $10$ estudios primarios incluidos suman $54.00$ puntos sobre $60.00$, obteniendo un promedio oficial de \textbf{$5.40 / 6.00$ ($90.0\%$)} ($\text{QA1}=0.80$, $\text{QA2}=0.90$, $\text{QA3}=0.90$, $\text{QA4}=0.90$, $\text{QA5}=0.95$ y $\text{QA6}=0.95$). Los $3$ estudios excluidos (\texttt{EXC-01} a \texttt{EXC-03}) promediaron $3.67 / 6.00$ ($61.1\%$, todos $< 5.0$).
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.5cm} *{6}{C{0.75cm}} C{1.3cm} C{1.15cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Estudio & \textbf{QA1} & \textbf{QA2} & \textbf{QA3} & \textbf{QA4} & \textbf{QA5} & \textbf{QA6} & \textbf{Total} & \textbf{\% QA} & \textbf{Decisión} \\
+\midrule
+ART-01 $\cdot$ Cañola (2022) & 1.0 & 0.5 & 1.0 & 1.0 & 1.0 & 1.0 & 5.5 / 6.0 & 91.7\% & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Incluido}} \\
+ART-02 $\cdot$ Minhas (2025) & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 & 6.0 / 6.0 & 100.0\% & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Incluido}} \\
+ART-03 $\cdot$ Akhi (2025) & 1.0 & 1.0 & 1.0 & 0.5 & 1.0 & 1.0 & 5.5 / 6.0 & 91.7\% & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Incluido}} \\
+ART-04 $\cdot$ Yao (2022) & 0.5 & 1.0 & 0.5 & 1.0 & 1.0 & 1.0 & 5.0 / 6.0 & 83.3\% & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Incluido}} \\
+ART-05 $\cdot$ Liu (2022) & 0.5 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 & 5.5 / 6.0 & 91.7\% & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Incluido}} \\
+ART-06 $\cdot$ Aydın (2022) & 1.0 & 0.5 & 1.0 & 1.0 & 1.0 & 1.0 & 5.5 / 6.0 & 91.7\% & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Incluido}} \\
+ART-07 $\cdot$ Habiba (2023) & 1.0 & 1.0 & 1.0 & 0.5 & 1.0 & 1.0 & 5.5 / 6.0 & 91.7\% & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Incluido}} \\
+ART-08 $\cdot$ Rehman (2021) & 0.5 & 1.0 & 1.0 & 1.0 & 0.5 & 1.0 & 5.0 / 6.0 & 83.3\% & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Incluido}} \\
+ART-09 $\cdot$ Jayakrishna (2025) & 1.0 & 1.0 & 0.5 & 1.0 & 1.0 & 1.0 & 5.5 / 6.0 & 91.7\% & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Incluido}} \\
+ART-10 $\cdot$ Kaliyaperumal (2024) & 0.5 & 1.0 & 1.0 & 1.0 & 1.0 & 0.5 & 5.0 / 6.0 & 83.3\% & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Incluido}} \\
+\midrule
+\rowcolor{guiabg}
+Promedio Incluidos ($n=10$) & \textbf{0.80} & \textbf{0.90} & \textbf{0.90} & \textbf{0.90} & \textbf{0.95} & \textbf{0.95} & \textbf{5.40 / 6.0} & \textbf{90.0\%} & \textbf{10/10 Aprob.} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{0.2cm}
+Al evaluar los $10$ estudios incluidos con la lista de riesgo de sesgo \texttt{C1--C10}, \textbf{6 estudios ($60\%$)} alcanzaron \textbf{Riesgo de Sesgo Bajo (verde)} y \textbf{4 estudios ($40\%$)} presentaron \textbf{Algunas Preocupaciones (amarillo)}, sin estudios incluidos en riesgo alto:
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.1cm} *{10}{C{0.50cm}} C{1.15cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Estudio & \textbf{C1} & \textbf{C2} & \textbf{C3} & \textbf{C4} & \textbf{C5} & \textbf{C6} & \textbf{C7} & \textbf{C8} & \textbf{C9} & \textbf{C10} & \textbf{Total} & \textbf{Semáforo de Sesgo} \\
+\midrule
+ART-01 $\cdot$ Cañola (2022) & 1 & 1 & 0.5 & 1 & 1 & 1 & 1 & 0.5 & 1 & 0.5 & 8.5 / 10 & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Bajo (Verde)}} \\
+ART-02 $\cdot$ Minhas (2025) & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0.5 & 1 & 1 & 9.5 / 10 & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Bajo (Verde)}} \\
+ART-03 $\cdot$ Akhi (2025) & 0.5 & 1 & 0.5 & 1 & 1 & 1 & 1 & 0.5 & 0.5 & 1 & 8.0 / 10 & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Bajo (Verde)}} \\
+ART-04 $\cdot$ Yao (2022) & 0.5 & 1 & 0 & 0.5 & 1 & 1 & 1 & 0.5 & 0.5 & 1 & 7.0 / 10 & \cellcolor{semamarillo}\textcolor{semamarillotxt}{\textbf{Moderado (Amarillo)}} \\
+ART-05 $\cdot$ Liu (2022) & 1 & 1 & 1 & 0.5 & 1 & 1 & 1 & 0.5 & 0.5 & 1 & 8.5 / 10 & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Bajo (Verde)}} \\
+ART-06 $\cdot$ Aydın (2022) & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 0.5 & 0.5 & 1 & 8.0 / 10 & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Bajo (Verde)}} \\
+ART-07 $\cdot$ Habiba (2023) & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 0.5 & 0.5 & 0.5 & 7.5 / 10 & \cellcolor{semamarillo}\textcolor{semamarillotxt}{\textbf{Moderado (Amarillo)}} \\
+ART-08 $\cdot$ Rehman (2021) & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 0.5 & 0 & 0.5 & 7.0 / 10 & \cellcolor{semamarillo}\textcolor{semamarillotxt}{\textbf{Moderado (Amarillo)}} \\
+ART-09 $\cdot$ Jayakrishna (2025) & 1 & 1 & 0.5 & 1 & 1 & 1 & 1 & 0.5 & 0.5 & 1 & 8.5 / 10 & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{Bajo (Verde)}} \\
+ART-10 $\cdot$ Kaliyaperumal (2024) & 1 & 1 & 0.5 & 1 & 0.5 & 1 & 1 & 0.5 & 0.5 & 0.5 & 7.5 / 10 & \cellcolor{semamarillo}\textcolor{semamarillotxt}{\textbf{Moderado (Amarillo)}} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Síntesis Narrativa (SWiM) por Pregunta de Investigación}
+
+\subsection{Matriz M1: Factibilidad del Metaanálisis}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{4.8cm} C{1.6cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Pregunta de Factibilidad & \textbf{Respuesta} & \textbf{Justificación Técnica} \\
+\midrule
+1. ¿Los resultados se miden de forma estrictamente comparable? & \textbf{Parcial} & Todos reportan exactitud, pero difieren en definición de F1 macro/ponderado y 8 de 10 omiten FPR (\texttt{NR}). \\
+\midrule
+2. ¿Los datasets y condiciones experimentales son homogéneos? & \textbf{No} & Coexisten CICDDoS2019, CICIDS2017/18, simulaciones MQTT/Cooja/ns-3, tráfico WSN y pruebas Linux en vivo. \\
+\midrule
+3. ¿Existen $\ge 3$ estudios homogéneos para combinar estadísticamente? & \textbf{No} & Aunque varios emplean CICDDoS2019, usan particiones, subconjuntos de ataques y protocolos distintos. \\
+\midrule
+\rowcolor{guiabg}
+Decisión Metodológica Final & \textbf{SWiM} & Se aplica síntesis narrativa temática (Campbell et al., 2020) + estadística descriptiva no paramétrica. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Matriz M2: Estadística Descriptiva por Familia de Modelos}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.8cm} C{1.2cm} C{2.0cm} C{2.5cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Familia de Modelos & \textbf{$n$} & \textbf{Mediana Exact.} & \textbf{Rango Reportado} & \textbf{Observación Comparativa} \\
+\midrule
+Híbridos (CNN/LSTM/AE) & 4 & 99.45\% & 96.77\% (ZD) -- 99.96\% & Único grupo con evidencia robusta en \textit{Zero-Day} (ART-02, 09, 10). \\
+\midrule
+Secuenciales (TCN/LSTM/GRU/Bi-ALSTM) & 4 & 99.83\% & 99.69\% -- 99.99\% & Máxima exactitud en flujos temporales; ART-03 logra 0\% FPR. \\
+\midrule
+Feed-Forward / Edge / CNN compacta & 2 & 99.70\% & 99.40\% -- 99.99\% & Menor huella computacional; ART-01 valida bloqueo en vivo Linux. \\
+\midrule
+\rowcolor{guiabg}
+Consolidado Global & \textbf{10} & \textbf{99.71\%} & \textbf{98.00\% -- 99.99\%} & Datos de datasets heterogéneos; valor descriptivo, no agrupado. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Matriz M3: Síntesis Temática Integrada por Pregunta (PI1--PI6)}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\bfseries}C{1.05cm} L{2.6cm} C{1.0cm} L{2.5cm} L{\dimexpr\linewidth-7.15cm-8\tabcolsep\relax}@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+PI & \textbf{Tema} & \textbf{$n$} & \textbf{Dirección Efecto} & \textbf{Síntesis Narrativa Integrada (SWiM)} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{outermarginbgcolor}
+PI & \textbf{Tema} & \textbf{$n$} & \textbf{Dirección Efecto} & \textbf{Síntesis Narrativa Integrada (SWiM)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+PI1 & Arquitecturas DL en IPS/IDPS & 10 & Positiva consistente & Predominan modelos secuenciales (LSTM, Bi-ALSTM, GRU, TCN) e híbridos con convoluciones 1D y Autocodificadores; solo ART-01 integra actuador Linux real. \\
+\midrule
+PI2 & Datasets y rasgos de flujo & 10 & Positiva consistente & CICDDoS2019 y CICIDS2017 son los estándares dominantes; eliminar IPs y puertos efímeros reduce el sobreajuste a la topología de laboratorio. \\
+\midrule
+PI3 & Rendimiento vs. clásicos & 10 & Positiva consistente & Los modelos profundos superan a Random Forest, SVM y Naive Bayes (mediana $99.71\%$; $+33\%$ F1 en ART-05) reduciendo la ingeniería manual. \\
+\midrule
+PI4 & Latencia y recursos & 5 & Mixta / incompleta & Cinco estudios reportan inferencia rápida o ligera (ART-01..05), pero cinco registran \texttt{NR} en latencia real CPU o consumo de memoria en producción. \\
+\midrule
+PI5 & Robustez \textit{Zero-Day} y ráfagas & 4 & Positiva moderada & Los Autocodificadores alcanzan $96.77\%$ (ART-02) y $> 98\%$ (ART-10) sin etiquetas de ataque; el umbral dinámico elimina FP ante ráfagas (ART-03). \\
+\midrule
+PI6 & Despliegue universitario & 10 & Laguna crítica & Ningún estudio previo evalúa el ciclo completo en Linux (CPU + umbral móvil + \texttt{ipset} + QoS HTTP + Ley N.° 29733), motivando el Capítulo 4. \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Matrices M4a y M4b: Contradicciones y Lagunas del Conocimiento}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.5cm} L{4.2cm} L{4.2cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Dimensión (M4a) & \textbf{Hallazgo A} & \textbf{Hallazgo B} & \textbf{Explicación Técnica} \\
+\midrule
+Control de falsos positivos (FPR) & Umbrales estáticos registran $3\text{--}5\%$ de FPR (EXC-03 NeuralGuard). & Umbral dinámico adaptativo reduce el FPR a $0.0\%$ (ART-03 Akhi et al., 2025). & Los límites fijos confunden ráfagas legítimas con ataques; la ventana móvil recalibra la línea base. \\
+\midrule
+Desempeño en ataques no vistos & Exactitud $> 99.8\%$ en particiones aleatorias estándar (ART-06, ART-07). & Caída a $96.77\%$ al aislar familias completas como \textit{Zero-Day} (ART-02). & La división aleatoria filtra patrones de la misma familia; la reserva ciega refleja mejor el mundo real. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{0.15cm}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{4.2cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Laguna Identificada (M4b) & \textbf{Impacto para el Entorno Universitario} \\
+\midrule
+1. Ausencia de métricas QoS en bloqueo vivo Linux & Solo ART-01 valida bloqueo real sobre servidor web, pero sin reportar retención de caudal ni tasa de éxito HTTP bajo ataques concurrentes. \\
+\midrule
+2. Escasez de reporte de latencia CPU y FPR (\texttt{NR}) & Ocho de diez estudios omiten el FPR explícito y cinco no reportan latencia en CPU estándar, impidiendo certificar viabilidad sin GPU. \\
+\midrule
+3. Nula evaluación frente a \textit{Slowloris} + ráfagas en universidades & Ningún antecedente combina tráfico HTTP legítimo universitario, inundaciones volumétricas (\texttt{hping3}) y ataques lentos (\textit{Slowloris}) bajo cumplimiento de la Ley N.° 29733. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Certeza de la Evidencia (Matriz M5 --- GRADE Adaptado)}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{2.7cm} L{1.95cm} L{1.85cm} L{2.0cm} C{2.15cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Resultado (Outcome) & \textbf{Estudios} & \textbf{Datos} & \textbf{Dirección} & \textbf{Certeza GRADE} & \textbf{Justificación de Graduación} \\
+\midrule
+Exactitud en ataques DoS/DDoS conocidos & 10 estudios & $> 55\text{ M}$ flujos & A favor DL híbrido & \cellcolor{semverde}\textcolor{semverdetxt}{\textbf{ALTA}} & Consistencia elevada ($98.0\%\text{--}99.99\%$) en benchmarks estándar y calidad QA media $90.0\%$. \\
+\midrule
+Detección de variantes inéditas \textit{Zero-Day} & 3 estudios (ART-01, 02, 10) & $> 52\text{ M}$ flujos & A favor Autoencoder & \cellcolor{semamarillo}\textcolor{semamarillotxt}{\textbf{MODERADA}} & Degradado 1 nivel por imprecisión/pocos estudios que aíslan familias \textit{Zero-Day} completas. \\
+\midrule
+Control de falsos positivos (umbral móvil) & 2 estudios (ART-03, 09) & Simulación + CIC2019 & A favor umbral móvil & \cellcolor{semamarillo}\textcolor{semamarillotxt}{\textbf{MODERADA}} & Degradado 1 nivel por evidencia indirecta (entornos simulados; falta prueba directa en kernel Linux). \\
+\midrule
+Preservación de QoS en bloqueo vivo Linux & 1 estudio (ART-01) & Banco prueba Linux & A favor IPS activo & \cellcolor{semrojo}\textcolor{semrojotxt}{\textbf{BAJA}} & Degradado 2 niveles por existir un único antecedente sin métricas cuantitativas de caudal ni éxito HTTP. \\
+\bottomrule
+\end{tabularx}
+\end{center}

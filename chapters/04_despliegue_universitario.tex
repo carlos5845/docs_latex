@@ -1,0 +1,133 @@
+\chapter[Preparación para el Despliegue Universitario]{Preparación para el Despliegue en Entornos Universitarios}
+\label{ch:despliegue}
+
+\section{Matriz de Preparación por Modelo (Regla NR = 0)}
+
+Aplicando la rúbrica de $10$ criterios ($0\text{--}2$ puntos cada uno, máximo $20$) definida en la Sección 2.10, se contrastaron los tres estudios líderes de la revisión sistemática (\texttt{ART-01}, \texttt{ART-02} y \texttt{ART-03}) frente a la arquitectura diseñada en la tesis. Conforme a la regla estricta \textbf{\texttt{NR = 0}}, todo criterio sin reporte empírico en el artículo original recibe calificación $0$ con la marca explícita \texttt{(NR)}. Los puntajes de la \textit{Propuesta Tesis} corresponden a especificaciones de diseño y metas cuantitativas sujetas a validación experimental.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{longtable}{@{}>{\bfseries}L{3.3cm} C{1.1cm} C{1.1cm} C{1.1cm} C{1.55cm} L{\dimexpr\linewidth-8.15cm-10\tabcolsep\relax}@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Criterio (0--2 pts) & \textbf{ART-01} & \textbf{ART-02} & \textbf{ART-03} & \textbf{Propuesta Tesis*} & \textbf{Justificación de Preparación Universitaria} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{outermarginbgcolor}
+Criterio (0--2 pts) & \textbf{ART-01} & \textbf{ART-02} & \textbf{ART-03} & \textbf{Propuesta Tesis*} & \textbf{Justificación de Preparación Universitaria} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1. Rendimiento generalizable & 1 & 2 & 1 & \textbf{2} & \texttt{1D-CNN-LSTM} + Autocodificador entrenados en $52.89\text{ M}$ flujos sin IPs. \\
+\midrule
+2. Control de falsos positivos & 0 \tiny(NR) & 0 \tiny(NR) & 2 & \textbf{2} & Umbral dinámico móvil proyectado para $\text{FPR} < 1.5\%$ en horas pico. \\
+\midrule
+3. Latencia de respuesta ($< 3\text{ s}$) & 2 & 1 & 1 & \textbf{2} & Inferencia ONNX ($< 2.0\text{ ms}$) + ventana $1\text{ s}$ + bloqueo en $< 3.0\text{ s}$. \\
+\midrule
+4. Recursos (CPU estándar) & 2 & 1 & 2 & \textbf{2} & Ejecución en CPU convencional vía \texttt{ONNX Runtime} sin GPU. \\
+\midrule
+5. Ligereza del modelo & 2 & 1 & 2 & \textbf{2} & Vector compacto de $20$ características estadísticas de flujo. \\
+\midrule
+6. Robustez \textit{Zero-Day} y actualiz. & 0 \tiny(NR) & 2 & 1 & \textbf{2} & Autocodificador detecta anomalías inéditas + reentrenamiento trimestral. \\
+\midrule
+7. Explicabilidad / trazabilidad & 1 & 1 & 1 & \textbf{2} & Registro auditado de probabilidad supervisada, error MSE e IP bloqueada. \\
+\midrule
+8. Privacidad (Ley N.° 29733) & 2 & 2 & 2 & \textbf{2} & Procesamiento local \textit{on-premise} solo de cabeceras L3/L4, sin \textit{payload}. \\
+\midrule
+9. Integración Linux Kernel & 2 & 0 \tiny(NR) & 0 \tiny(NR) & \textbf{2} & Acoplamiento nativo con \texttt{iptables}, \texttt{NetfilterQueue} e \texttt{ipset} $\mathcal{O}(1)$. \\
+\midrule
+10. Contexto universitario & 1 & 1 & 1 & \textbf{2} & Banco Linux de 4 nodos frente a \texttt{hping3}, \textit{Slowloris} y Nginx. \\
+\midrule
+\rowcolor{semverde}
+\textcolor{semverdetxt}{PUNTAJE TOTAL (/ 20)} & \textbf{13 / 20} & \textbf{11 / 20} & \textbf{13 / 20} & \textcolor{semverdetxt}{\textbf{20 / 20}} & \textcolor{semverdetxt}{\textbf{Antecedentes: 11--13 (ajustes). Propuesta: 20 (piloto*)}} \\
+\bottomrule
+\end{longtable}
+}
+
+\noindent{\scriptsize *Los puntajes de la \textit{Propuesta Tesis} reflejan requisitos de arquitectura y metas de validación experimental, no métricas de producción ya desplegadas.}
+
+\vspace{0.2cm}
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}C{3.2cm} >{\bfseries}L{4.8cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Puntaje Total (/ 20) & Nivel de Preparación & \textbf{Interpretación Operativa para la Universidad} \\
+\midrule
+\cellcolor{semverde}\textcolor{semverdetxt}{16 a 20 puntos} & Listo para piloto controlado & Viable para pruebas en espejo/preproducción en el gateway de la OTIN. \\
+\midrule
+\cellcolor{semamarillo}\textcolor{semamarillotxt}{10 a 15 puntos} & Requiere ajustes previos & Cumple parcialmente (caso de \texttt{ART-01}, \texttt{ART-02} y \texttt{ART-03}); exige completar brechas \texttt{NR}. \\
+\midrule
+\cellcolor{semrojo}\textcolor{semrojotxt}{Menos de 10 puntos} & No preparado para despliegue & Solo valor de investigación \textit{offline}; inviable para producción universitaria. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Escenarios de Uso en la Universidad (UNAP)}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.5cm} L{5.0cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Escenario Universitario & \textbf{Dónde Actúa el Modelo} & \textbf{Exigencia Operativa Clave} \\
+\midrule
+1. Gateway perimetral DMZ & Enlace de entrada entre Internet y los servidores institucionales. & Bloqueo $\mathcal{O}(1)$ con \texttt{ipset} y latencia $< 3.0\text{ s}$ ante inundaciones volumétricas. \\
+\midrule
+2. Portal web y Matrícula & Servidores Nginx/Apache en semanas de alta concurrencia estudiantil. & Umbral dinámico adaptativo ($\text{FPR} < 1.5\%$) para no bloquear alumnos legítimos. \\
+\midrule
+3. Aula Virtual (LMS) y APIs & Plataformas académicas sensibles a saturación de sockets TCP. & Detección conjunta de ráfagas (\texttt{hping3}) y ataques lentos (\textit{Slowloris}). \\
+\midrule
+4. Oficina de TI (OTIN) & Consola de monitoreo de seguridad y auditoría de incidentes. & Logs estructurados de alertas, métricas QoS y expiración TTL automática. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Requisitos Técnicos, Legales (Ley N.° 29733) y de Mantenimiento}
+
+\begin{itemize}[itemsep=4pt,topsep=3pt,parsep=0pt]
+    \item \textbf{Requisitos de cómputo y red:} servidor Linux estándar (Ubuntu Server LTS) con CPU convencional multi-núcleo, sin dependencia de tarjetas GPU dedicadas ni equipamiento propietario, ejecutando el motor dual en \texttt{ONNX Runtime} ($< 2.0\text{ ms}$ por flujo).
+    \item \textbf{Privacidad y marco legal peruano (Ley N.° 29733):} todo el procesamiento se realiza localmente (\textit{on-premise}) sin enviar tráfico a servicios externos en nube; el extractor utiliza únicamente metadatos estadísticos de cabeceras L3/L4 en ventanas de $1\text{ s}$ sin inspeccionar el contenido (\textit{payload}) ni almacenar credenciales o datos personales de estudiantes.
+    \item \textbf{Mantenimiento contra deriva de concepto (\textit{concept drift}):} reentrenamiento incremental trimestral del Autocodificador con muestras benignas verificadas de ciclos de matrícula, acompañado de expiración automática (TTL) en \texttt{ipset} para liberar IPs dinámicas compartidas (NAT/ISP) tras el cese del ataque.
+\end{itemize}
+
+\section{Propuesta de Arquitectura de Despliegue en Kernel Linux}
+
+La arquitectura desacopla en dos etapas el plano de inferencia neuronal y el plano de filtrado perimetral, operando en un ciclo cerrado de seis pasos: (1) captura de paquetes en el plano de datos mediante \texttt{iptables/NetfilterQueue} e \texttt{ipset}; (2) agregación en ventanas deslizantes de $1\text{ s}$ extrayendo $20$ rasgos estadísticos independientes de IP y puerto; (3) inferencia dual en \texttt{ONNX Runtime} ($< 2.0\text{ ms}$ en CPU) combinando \texttt{1D-CNN-LSTM} y Autocodificador; (4) evaluación mediante umbral dinámico adaptativo ($\text{media} + k \cdot \text{desviación estándar}$ móviles); (5) inserción automática de la IP atacante en tabla hash \texttt{ipset} con TTL en $< 3.0\text{ s}$ ($\mathcal{O}(1)$); y (6) registro forense, retroalimentación de la OTIN y reentrenamiento periódico.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{3.5cm} L{5.4cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Dimensión Experimental & \textbf{Indicador Técnico (40 corridas $\times$ 120 s)} & \textbf{Meta Cuantitativa del Proyecto} \\
+\midrule
+Eficacia de Detección & Exactitud global y F1-score (conocidos y \textit{Zero-Day}) & $\ge 98.5\%$ de exactitud \\
+\midrule
+Control de Falsas Alarmas & Tasa de Falsos Positivos (FPR) sobre tráfico legítimo & $< 1.5\%$ de FPR \\
+\midrule
+Velocidad de Respuesta & Latencia de inferencia ONNX y tiempo total de bloqueo & $< 2.0\text{ ms}$ inferencia $\cdot$ $< 3.0\text{ s}$ bloqueo \\
+\midrule
+Contención y QoS & Tasa de mitigación, retención de caudal y éxito HTTP & $\ge 95\%$ bloqueo $\cdot$ $\ge 90\%$ caudal $\cdot$ $\ge 98\%$ HTTP \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{0.2cm}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_arquitectura_despliegue.png}
+\captionof{figure}{Diagrama de bloques de la arquitectura de despliegue propuesta del IPS híbrido en el gateway perimetral universitario.}
+\label{fig:arquitectura_despliegue}
+\end{minipage}
+\end{center}

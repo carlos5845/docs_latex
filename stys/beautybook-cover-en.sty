@@ -62,25 +62,24 @@
         \fill[coverbar] ([yshift=1cm]current page.south west) rectangle ([yshift=1.2cm]current page.south east);
         
         % Encabezado Institucional centrado en el bloque azul superior
-        \node[anchor=center, align=center, text=white, font=\rmfamily\Large\bfseries] at ([yshift=-2.75cm]current page.north) {
-            UNIVERSIDAD NACIONAL DEL ALTIPLANO \\[0.8ex]
-            \fontsize{14}{18}\selectfont FACULTAD DE INGENIERÍA MECÁNICA ELÉCTRICA Y \\
-            \fontsize{14}{18}\selectfont DE SISTEMAS
+        \node[anchor=center, align=center, text=white, text width=18cm, font=\rmfamily\Large\bfseries] at ([yshift=-2.75cm]current page.north) {
+            UNIVERSIDAD NACIONAL DEL ALTIPLANO --- PUNO \\[0.7ex]
+            \fontsize{12.5}{16}\selectfont FACULTAD DE INGENIERÍA MECÁNICA ELÉCTRICA, ELECTRÓNICA Y SISTEMAS \\[0.4ex]
+            \fontsize{11.5}{15}\selectfont ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS
         };
 
         % Información principal centrada en el bloque blanco
         \path (current page.north) -- (current page.south) coordinate[pos=0.5] (midpage);
         
-        \node[anchor=center, align=center, text=black, font=\rmfamily] at ([yshift=-0.5cm]midpage) {
-            \includegraphics[width=6cm]{\@presslogo} \\[1cm]
-            {\Huge\bfseries \@title} \\[0.8cm]
-            {\Large\bfseries \@subtitle} \\[2cm]
+        \node[anchor=center, align=center, text=black, text width=16.8cm, font=\rmfamily] at ([yshift=-1.0cm]midpage) {
+            \includegraphics[width=5.6cm]{\@presslogo} \\[0.8cm]
+            {\fontsize{20}{26}\selectfont\bfseries\color{coverfgcolor} \@title\par} \vspace{0.55cm}
+            {\fontsize{13}{18}\selectfont\bfseries \@subtitle\par} \vspace{1.4cm}
             {\large \bfseries PRESENTADO POR:}\\[0.5ex]
             {\large \@author} \\[1.5ex]
-            {\large \bfseries DOCENTE:}\\[0.5ex]
-            {\large TICONA YANQUI FIDEL ERNESTO}\\[1.5ex]
-            {\large \bfseries SEMESTRE: IX}\\[1.5ex]
-            {\large \bfseries PUNO -- 2026}
+            {\large \bfseries ASESOR:}\\[0.5ex]
+            {\large Ing. Lenin Huayta Flores}\\[1.8ex]
+            {\large \bfseries PUNO, PERÚ --- DICIEMBRE DE 2026}
         };
 
     \end{tikzpicture}

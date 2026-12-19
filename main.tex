@@ -3,20 +3,46 @@
 % BeautyLaTeX/latex-template package.
 \documentclass[lang=en,12pt,openany]{beautybook}
 \RequirePackage[utf8]{inputenc}
-\RequirePackage[spanish,es-tabla]{babel} % TRADUCCIÓN A ESPAÑOL
+\RequirePackage[spanish,es-tabla,es-noshorthands]{babel} % TRADUCCIÓN A ESPAÑOL SIN SHORTHANDS ACTIVOS
 \RequirePackage{times}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{microtype}
 \RequirePackage[round]{natbib}
 \RequirePackage{longtable}
+\RequirePackage{tabularx}
 \RequirePackage{booktabs}
 \RequirePackage{array}
+\RequirePackage{ragged2e}
+\RequirePackage{float}
+\RequirePackage{xurl}
+
+% Tipos de columna personalizados con ajuste limpio sin espacios estirados
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
 
 \definecolor{coverbgcolor}{HTML}{e0e0e0}
 \definecolor{coverfgcolor}{HTML}{00205B} % Azul marino primario
 \definecolor{coverbar}{HTML}{4B6B99}
 \definecolor{bottomcolor}{HTML}{00133A}
 \definecolor{nuanbai}{HTML}{f5f5f5}
+
+% Paleta semántica para recuadros metodológicos y semáforo
+\definecolor{guiafg}{HTML}{00205B}
+\definecolor{guiabg}{HTML}{EBF2FA}
+\definecolor{consejofg}{HTML}{0F766E}
+\definecolor{consejobg}{HTML}{ECFDF5}
+\definecolor{errorfg}{HTML}{991B1B}
+\definecolor{errorbg}{HTML}{FEF2F2}
+\definecolor{agregadofg}{HTML}{B45309}
+\definecolor{agregadobg}{HTML}{FFFBEB}
+\definecolor{semverde}{HTML}{DCFCE7}
+\definecolor{semverdetxt}{HTML}{166534}
+\definecolor{semamarillo}{HTML}{FEF9C3}
+\definecolor{semamarillotxt}{HTML}{854D0E}
+\definecolor{semrojo}{HTML}{FEE2E2}
+\definecolor{semrojotxt}{HTML}{991B1B}
+
 \coverstyle={
     cover-choose=en,
 }
@@ -32,6 +58,91 @@
     exam={\textbf{Ejemplo}}[chapter]{interior style={left color=DarkGreen!8,right color=DarkGreen!5!CyaN!50}, borderline west={1.5mm}{0mm}{DarkGreen}},
 }
 \newtheorem*{remark}{\textbf{Nota}}
+
+% Recuadros metodológicos (fieles al esquema guía, con breakable para no romper páginas)
+\newtcolorbox{guiabox}[1]{
+    enhanced,
+    breakable,
+    colback=guiabg,
+    colframe=guiafg!25,
+    borderline west={3pt}{0pt}{guiafg},
+    coltitle=guiafg,
+    fonttitle=\sffamily\bfseries\small,
+    attach title to upper={\par\vspace{2pt}},
+    title={#1},
+    arc=1.5mm,
+    boxrule=0.4pt,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=0.8em,
+    after skip=0.9em,
+    fontupper=\small
+}
+
+\newtcolorbox{consejobox}[1]{
+    enhanced,
+    breakable,
+    colback=consejobg,
+    colframe=consejofg!25,
+    borderline west={3pt}{0pt}{consejofg},
+    coltitle=consejofg,
+    fonttitle=\sffamily\bfseries\small,
+    attach title to upper={\par\vspace{2pt}},
+    title={#1},
+    arc=1.5mm,
+    boxrule=0.4pt,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=0.8em,
+    after skip=0.9em,
+    fontupper=\small
+}
+
+\newtcolorbox{errorbox}[1]{
+    enhanced,
+    breakable,
+    colback=errorbg,
+    colframe=errorfg!25,
+    borderline west={3pt}{0pt}{errorfg},
+    coltitle=errorfg,
+    fonttitle=\sffamily\bfseries\small,
+    attach title to upper={\par\vspace{2pt}},
+    title={#1},
+    arc=1.5mm,
+    boxrule=0.4pt,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=0.8em,
+    after skip=0.9em,
+    fontupper=\small
+}
+
+\newtcolorbox{agregadobox}[1]{
+    enhanced,
+    breakable,
+    colback=agregadobg,
+    colframe=agregadofg!30,
+    borderline west={3pt}{0pt}{agregadofg},
+    coltitle=agregadofg,
+    fonttitle=\sffamily\bfseries\small,
+    attach title to upper={\par\vspace{2pt}},
+    title={#1},
+    arc=1.5mm,
+    boxrule=0.4pt,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=0.8em,
+    after skip=0.9em,
+    fontupper=\small
+}
 
 % CAJA DE CONSOLA ESTILO MODERNO CON LISTINGS
 \newtcblisting{cmdbox}[1]{
@@ -67,12 +178,12 @@
 
 \begin{document}
 \thispagestyle{empty}
-\title{Título del Nuevo Documento}
-\subtitle{Subtítulo del Documento}
-\edition{}
-\bookseries{}
-\author{QUISPE CHATA CARLOS DAVID}
-\pressname{UNIVERSIDAD NACIONAL DEL ALTIPLANO}
+\title{Sistema de Prevención de Intrusiones Basado en Modelos Híbridos de Aprendizaje Profundo}
+\subtitle{Mitigación Automatizada de Ataques DoS y DDoS: Revisión Sistemática PRISMA 2020 y Preparación para el Despliegue en Entornos Universitarios}
+\edition{Asesor: Ing. Lenin Huayta Flores}
+\bookseries{FIMEEyS --- Escuela Profesional de Ingeniería de Sistemas}
+\author{CARLOS DAVID QUISPE CHATA}
+\pressname{UNIVERSIDAD NACIONAL DEL ALTIPLANO --- PUNO}
 \presslogo{inner_pics/logo-universidad_files/Logo_UNAP_x7pS.png}
 \makecover
 
@@ -82,7 +193,7 @@
 \colorlet{outermarginbgcolor}{bg}
 \colorlet{outermarginfgcolor}{fg}
 \oddoutermargin{\sffamily \leftmark}
-\evenoutermargin{\sffamily\@title}
+\evenoutermargin{\sffamily IPS HÍBRIDO DE APRENDIZAJE PROFUNDO (DoS/DDoS)}
 \chapimage{inner_pics/beautybook-mark.png}
 \makeatother
 
@@ -102,17 +213,16 @@
 \pagestyle{scth}
 \pagenumbering{arabic}
 
-% ============================================================
-% Aquí se agregarán los capítulos del nuevo contenido:
-% \input{chapters/01_...tex}
-% ============================================================
-
-\cleardoublepage
-\phantomsection
-\renewcommand{\bibname}{Bibliografía}
-\addcontentsline{toc}{chapter}{Bibliografía}
-\nocite{*}
-\bibliographystyle{unsrtnat}
-\bibliography{references}
+\input{chapters/00_resumen.tex}
+\input{chapters/01_introduccion.tex}
+\input{chapters/02_metodos.tex}
+\input{chapters/03_resultados.tex}
+\input{chapters/04_despliegue_universitario.tex}
+\input{chapters/05_discusion.tex}
+\input{chapters/06_conclusiones.tex}
+\input{chapters/07_recomendaciones.tex}
+\input{chapters/08_referencias_apa7.tex}
+\input{chapters/09_declaraciones.tex}
+\input{chapters/10_anexos.tex}
 
 \end{document}

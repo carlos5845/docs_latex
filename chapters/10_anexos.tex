@@ -1,0 +1,125 @@
+\chapter*{Anexos}
+\addcontentsline{toc}{chapter}{Anexos}
+\markboth{ANEXOS}{ANEXOS}
+
+\section*{Anexo A. Registro Obligatorio de Cadenas Booleanas de Búsqueda}
+\addcontentsline{toc}{section}{Anexo A. Registro Obligatorio de Cadenas Booleanas}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{1.9cm} C{1.5cm} Y L{2.4cm} L{2.2cm}@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Base de Datos & \textbf{Fecha} & \textbf{Cadena Booleana Exacta} & \textbf{Filtros Aplicados} & \textbf{Resultados} \\
+\midrule
+IEEE Xplore & 18/11/2026 & \texttt{("Intrusion Prevention" OR "Intrusion Detection and Prevention" OR "IDPS" OR ("Intrusion Detection" AND ("Mitigation" OR "Prevention" OR "Defense" OR "Blocking"))) AND ("DoS" OR "DDoS" OR "Denial of Service") AND ("Deep Learning" OR "Convolutional Neural Network" OR "CNN" OR "LSTM" OR "Autoencoder" OR "Neural Network")} & Journals; 2020--2026 & 220 hallados / 100 exportados (0 dup.) \\
+\midrule
+ScienceDirect & 18/11/2026 & \texttt{("Intrusion Prevention System" OR "IDPS") AND ("DoS" OR "DDoS") AND ("Deep Learning" OR "Neural Network") AND ("Mitigation" OR "Prevention")} & Research \& Review articles; 2020--2026 (máx. 8 operadores) & 415 hallados / 100 exportados (0 dup.) \\
+\midrule
+Lens.org & 18/11/2026 & \texttt{("Intrusion Prevention System" OR "IPS" OR "IDPS") AND ("DoS" OR "DDoS" OR "Denial of Service") AND ("Deep Learning" OR "Convolutional Neural Network" OR "CNN" OR "LSTM" OR "Autoencoder") AND ("Mitigation" OR "Prevention" OR "Real-time")} & Scholarly Works; Journal Article; 2020--2026 & 836 hallados / 836 exportados (37 dup.) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Anexo B. Estudios Excluidos tras Lectura Completa e Informes No Recuperados}
+\addcontentsline{toc}{section}{Anexo B. Estudios Excluidos e Informes No Recuperados}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}C{1.3cm} C{1.2cm} L{3.0cm} C{1.6cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Código & \textbf{ID} & \textbf{Autor (Año) / Base} & \textbf{Estado / QA} & \textbf{Motivo Auditado (\texttt{Revisor1\_v8.xlsx})} \\
+\midrule
+EXC-01 & R0426 & Manikrao Dhore (2025) $\cdot$ Lens.org & Excluido (QA 4.0) & Puntaje $\text{QA} < 5.0$ (\texttt{QA6 = 0}, revista fuera de estándar editorial y validación experimental parcial). \\
+\midrule
+EXC-02 & R0605 & Ang et al. (2026) $\cdot$ Lens.org & Excluido (QA 3.0) & Puntaje $\text{QA} < 5.0$ (\texttt{QA3 = 0}, \texttt{QA6 = 0}; marco bancario de alto nivel sin validación perimetral replicable). \\
+\midrule
+EXC-03 & R0664 & Darshan et al. (2026) $\cdot$ Lens.org & Excluido (QA 4.0) & Puntaje $\text{QA} < 5.0$ (\texttt{QA6 = 0}; umbrales fijos con FPR elevado de $3\text{--}5\%$ y rigor editorial insuficiente). \\
+\midrule
+NR-01 & R0149 & Bajrami \& Idrizi (2026) $\cdot$ ScienceDirect & No recuperado & PDF completo restringido bajo suscripción editorial comercial; contabilizado aparte según PRISMA 2020. \\
+\midrule
+NR-02 & R0195 & Gattupalli et al. (2026) $\cdot$ ScienceDirect & No recuperado & PDF completo restringido bajo suscripción editorial comercial; contabilizado aparte según PRISMA 2020. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Anexo C. Formulario Completo de Extracción de Datos (Bloques A--E)}
+\addcontentsline{toc}{section}{Anexo C. Formulario Completo de Extracción (Bloques A--E)}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{2.8cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Bloque & \textbf{Campos Extraídos por Estudio (Convención estricta \texttt{NR} si se omite)} \\
+\midrule
+Bloque A: Metadatos & Código (\texttt{ART-01}--\texttt{ART-10}), ID de cribado, autor(es), año, base indexada, revista, DOI verificado, financiamiento y declaración de conflictos. \\
+\midrule
+Bloque B: Arquitectura & Modelo principal (CNN, LSTM, Bi-ALSTM, GRU, TCN, Autoencoder), tipo de hibridación, tamaño del modelo (parámetros/MB) y motor de inferencia. \\
+\midrule
+Bloque C: Datos & Dataset(s) empleados, volumen de flujos, depuración de IPs/puertos, manejo del desbalance y partición (aleatoria vs. reserva ciega \textit{Zero-Day}). \\
+\midrule
+Bloque D: Métricas & Exactitud, Precisión, Recall, F1-score, FPR (\texttt{NR} si no se declara), latencia de inferencia (ms), ventana temporal (s) y hardware (CPU vs. GPU). \\
+\midrule
+Bloque E: Mitigación & Tipo de actuador (simulado, SDN o kernel Linux \texttt{NetfilterQueue/ipset}), tiempo total de bloqueo (s), métricas QoS HTTP y disponibilidad de código. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\section*{Anexo D. Lista de Verificación PRISMA 2020 Completada (27 Ítems)}
+\addcontentsline{toc}{section}{Anexo D. Lista de Verificación PRISMA 2020 (27 Ítems)}
+
+{\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}C{0.9cm} >{\bfseries}L{2.5cm} L{\dimexpr\linewidth-6.4cm-6\tabcolsep\relax} C{3.0cm}@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+\textbf{Ítem} & Sección PRISMA & \textbf{Requisito de Reporte PRISMA 2020} & \textbf{Ubicación en Informe} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{outermarginbgcolor}
+\textbf{Ítem} & Sección PRISMA & \textbf{Requisito de Reporte PRISMA 2020} & \textbf{Ubicación en Informe} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Título & Identifica el informe como revisión sistemática PRISMA 2020. & Portada \\
+2 & Resumen & Resumen estructurado (antecedentes, objetivo, métodos, resultados, conclusiones). & Resumen \\
+3 & Justificación & Describe la base racional en el contexto universitario DoS/DDoS. & Cap. 1 (1.1--1.4) \\
+4 & Objetivos & Enuncia preguntas PICOC, PI1--PI6, FINER y objetivos explícitos. & Cap. 1 (1.5) \\
+5 & Criterios & Especifica criterios de inclusión (\texttt{I01--I06}) y exclusión (\texttt{EX01--EX07}). & Cap. 2 (2.3) \\
+6 & Fuentes & Detalla todas las bases consultadas y fecha exacta (18/11/2026). & Cap. 2 (2.4), Anexo A \\
+7 & Búsqueda & Presenta las estrategias booleanas completas para cada base. & Cap. 2 (2.4), Anexo A \\
+8 & Selección & Especifica dos pasadas y trazabilidad de revisor único auditado. & Cap. 2 (2.5) \\
+9 & Extracción & Describe los Bloques A--E y la regla estricta \texttt{NR}. & Cap. 2 (2.6), Anexo C \\
+10a--b & Datos & Define desenlaces primarios y secundarios (exactitud, FPR, latencia, QoS). & Cap. 2 (2.2, 2.6) \\
+11 & Sesgo & Especifica rúbrica \texttt{QA1--QA6} y lista \texttt{C1--C10} (Kitchenham/PROBAST). & Cap. 2 (2.7) \\
+12 & Medidas efecto & Define exactitud, F1, FPR, mediana y rango por heterogeneidad. & Cap. 2 (2.8), Cap. 3 (3.4) \\
+13a--f & Síntesis & Justifica síntesis narrativa SWiM sin metaanálisis (Matriz M1). & Cap. 2 (2.8), Cap. 3 (3.4) \\
+14 & Sesgo reporte & Evalúa omisión de métricas operativas (\texttt{NR}) e informes no recuperados. & Cap. 3 (3.2), Cap. 5 (5.3) \\
+15 & Certeza & Describe adaptación GRADE (ALTA, MODERADA, BAJA, MUY BAJA). & Cap. 2 (2.9) \\
+16a--b & Selección (Res.) & Reporta flujo numérico cuadrado ($1{,}036 \rightarrow 10$) y excluidos con motivo. & Cap. 3 (3.1), Fig. 3.1, Anexo B \\
+17 & Características & Presenta tabla maestra de los 10 estudios incluidos (\texttt{ART-01}--\texttt{ART-10}). & Cap. 3 (3.2) \\
+18 & Sesgo (Res.) & Presenta puntajes \texttt{QA1--QA6} ($5.40/6.0$) y semáforo \texttt{C1--C10}. & Cap. 3 (3.3) \\
+19 & Resultados ind. & Reporta resultados clave y marcas \texttt{NR} por cada estudio primario. & Cap. 3 (3.2) \\
+20a--d & Síntesis (Res.) & Integra Matrices M1, M2, M3 (PI1--PI6), M4a y M4b. & Cap. 3 (3.4) \\
+21 & Sesgo reporte (Res.) & Documenta 2 PDFs restringidos (\texttt{NR-01}, \texttt{NR-02}) y brechas \texttt{NR}. & Cap. 3 (3.1, 3.4), Anexo B \\
+22 & Certeza (Res.) & Presenta Matriz M5 GRADE con justificaciones por degradación. & Cap. 3 (3.5) \\
+23a--d & Discusión & Interpreta hallazgos, limitaciones reales e implicancias para OTIN. & Cap. 5 (5.1--5.4), Cap. 6--7 \\
+24a--c & Protocolo & Documenta protocolo en \texttt{Matriz\_Cribado\_PRISMA\_IPS\_DL\_Revisor1\_v8.xlsx}. & Cap. 2 (2.1) \\
+25 & Financiamiento & Declara investigación autofinanciada en EPIS--UNAP. & Declaraciones \\
+26 & Conflictos & Declara ausencia de conflictos de interés. & Declaraciones \\
+27 & Disponibilidad & Declara disponibilidad de matriz auditable y cadenas de búsqueda. & Declaraciones, Anexos A--C \\
+\bottomrule
+\end{longtable}
+}

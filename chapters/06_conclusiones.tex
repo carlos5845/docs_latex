@@ -1,0 +1,8 @@
+\chapter{Conclusiones}
+\label{ch:conclusiones}
+
+La revisión sistemática PRISMA 2020 sobre $1{,}036$ registros ($999$ únicos cribados, $10$ estudios primarios incluidos con calidad media $\text{QA} = 5.40 / 6.00$) demuestra con certeza \textbf{ALTA} que los modelos de aprendizaje profundo superan a los clasificadores clásicos en la detección de ataques DoS/DDoS conocidos (mediana de exactitud: $99.71\%$), y con certeza \textbf{MODERADA} que la hibridación con Autocodificadores y umbrales dinámicos adaptativos mejora la detección \textit{Zero-Day} ($96.77\%$) y reduce drásticamente los falsos positivos.
+
+Sin embargo, la evidencia disponible sobre preservación de Calidad de Servicio (QoS) en bloqueo activo sobre Linux presenta certeza \textbf{BAJA} y los antecedentes mejor valorados solo alcanzan entre $11$ y $13$ puntos sobre $20$ en preparación universitaria debido a métricas críticas no reportadas (\texttt{NR}) y falta de integración con el kernel.
+
+En consecuencia, el despliegue operativo viable de un IPS inteligente en entornos universitarios como la UNAP exige articular en un único flujo auditable la inferencia dual ligera en CPU (\texttt{1D-CNN-LSTM} + Autocodificador en \texttt{ONNX Runtime} $< 2.0\text{ ms}$), un umbral dinámico móvil ($\text{FPR} < 1.5\%$) y filtrado nativo en tiempo $\mathcal{O}(1)$ mediante \texttt{NetfilterQueue/ipset} ($< 3.0\text{ s}$) bajo cumplimiento local de la Ley N.° 29733.

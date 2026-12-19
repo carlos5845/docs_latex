@@ -1,0 +1,39 @@
+\chapter{Recomendaciones}
+\label{ch:recomendaciones}
+
+\section{Para Futuras Investigaciones}
+
+\begin{enumerate}[itemsep=4pt,topsep=3pt,parsep=0pt]
+    \item \textbf{Reporte obligatorio de métricas operativas:} incluir siempre FPR sobre tráfico benigno real, latencia por flujo en CPU, tamaño del modelo en MB y consumo de RAM para eliminar la brecha de valores \texttt{NR}.
+    \item \textbf{Evaluación estricta \textit{Zero-Day} y temporal:} reservar familias completas de ataque y particiones cronológicas en lugar de divisiones aleatorias que sobreestiman la generalización.
+    \item \textbf{Validación conjunta de ataques volumétricos y lentos:} evaluar simultáneamente inundaciones L3/L4 (\texttt{hping3}) y ataques de capa de aplicación (\textit{Slowloris}) midiendo retención de caudal y tasa de éxito HTTP.
+\end{enumerate}
+
+\section{Hoja de Ruta de Piloto para la Oficina de TI (OTIN--UNAP)}
+
+Para trasladar la arquitectura validada en laboratorio hacia un entorno universitario real sin riesgo de interrumpir servicios académicos, se recomienda una hoja de ruta progresiva en tres fases: (a) \textbf{modo sombra (\textit{mirror/IDS})} durante dos semanas de matrícula para calibrar el umbral dinámico y auditar $\text{FPR} < 1.5\%$; (b) \textbf{mitigación activa con lista blanca institucional} (bloqueando vía \texttt{ipset} con TTL corto de $5\text{--}15\text{ min}$ y exclusión de subredes internas confiables); y (c) \textbf{operación continua con reentrenamiento trimestral} del Autocodificador.
+
+\vspace{0.2cm}
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{2.9cm} Y@{}}
+\toprule
+\rowcolor{outermarginbgcolor}
+Período (16 Sem.) & \textbf{Actividades y Entregables del Cronograma de Investigación y Piloto} \\
+\midrule
+Semanas 1--2 & Protocolo PRISMA 2020, marco PICOC, verificación FINER y aprobación del plan de tesis. \\
+\midrule
+Semanas 3--4 & Búsquedas ($1{,}036$ registros), deduplicación ($37$) y cribado auditado ($n = 10$ incluidos). \\
+\midrule
+Semanas 5--6 & Extracción Bloques A--E (\texttt{NR}), calificación \texttt{QA1--QA6} / \texttt{C1--C10}, síntesis SWiM y GRADE. \\
+\midrule
+Semanas 7--10 & Preprocesamiento de $52.89\text{ M}$ flujos (CICDDoS2019 + CICIDS2017) y entrenamiento dual. \\
+\midrule
+Semanas 11--13 & Integración \texttt{ONNX Runtime} + \texttt{NetfilterQueue/ipset} y $40$ corridas cronometradas ($120\text{ s}$) en laboratorio Linux de 4 nodos. \\
+\midrule
+Semanas 14--16 & Análisis estadístico (ANOVA/Kruskal-Wallis), informe final APA 7, control antiplagio y sustentación. \\
+\bottomrule
+\end{tabularx}
+\end{center}

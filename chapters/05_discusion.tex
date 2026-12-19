@@ -1,0 +1,25 @@
+\chapter{Discusión}
+\label{ch:discusion}
+
+\section{Hallazgos Principales}
+
+La evidencia sintetizada de los $10$ estudios primarios ($1.00\%$ de los $999$ registros únicos cribados, calidad media $\text{QA} = 5.40 / 6.00$) confirma tres resultados convergentes. Primero, las arquitecturas de aprendizaje profundo alcanzan exactitudes consistentemente superiores al $98\%$ (mediana $99.71\%$) frente a clasificadores clásicos sobre tráfico DoS/DDoS conocido. Segundo, la combinación de una rama supervisada espacio-temporal con un Autocodificador no supervisado (\texttt{ART-02}, \texttt{ART-10}) habilita la detección de ataques \textit{Zero-Day} ($96.77\%\text{--}98.0\%$) sin depender de firmas previas. Tercero, los umbrales dinámicos adaptativos (\texttt{ART-03}) resuelven el cuello de botella de falsos positivos que penaliza a los sistemas de umbral fijo (\texttt{EXC-03}, $3\text{--}5\%$ de FPR).
+
+Sin embargo, al aplicar la regla estricta \texttt{NR = 0} en la Matriz de Preparación Universitaria (Capítulo 4), ningún estudio previo supera los $13 / 20$ puntos: quienes validan \textit{Zero-Day} no integran un actuador en kernel Linux (\texttt{ART-02}), y quien valida bloqueo en vivo no reporta FPR cuantitativo ni generalización \textit{Zero-Day} (\texttt{ART-01}).
+
+\section{Comparación con Revisiones Previas}
+
+Mientras que encuestas anteriores se limitaron a catalogar algoritmos en entornos \textit{offline} o bajo arquitecturas SDN centralizadas, esta revisión aporta un puente operativo hacia instituciones públicas sin hardware propietario. Al incorporar explícitamente criterios de latencia CPU, cumplimiento de la Ley N.° 29733 y preservación de QoS web, se demuestra que una exactitud nominal del $99\%$ es condición necesaria pero insuficiente para certificar la preparación para producción.
+
+\section{Limitaciones Reales}
+
+\begin{enumerate}[itemsep=4pt,topsep=3pt,parsep=0pt]
+    \item \textbf{Protocolo de revisor único auditado:} aunque se mitigó el sesgo de selección mediante trazabilidad fila por fila (\texttt{R0001}--\texttt{R1036}) y supervisión del asesor, la ausencia de un segundo revisor independiente impide reportar un índice kappa de Cohen empírico.
+    \item \textbf{Informes no recuperados por barrera comercial:} $2$ registros elegibles de ScienceDirect (\texttt{NR-01 R0149} y \texttt{NR-02 R0195}) no pudieron descargarse por suscripción cerrada y se documentan transparentemente en el Anexo B.
+    \item \textbf{Heterogeneidad de benchmarks y omisión de métricas (\texttt{NR}):} la disparidad de datasets impidió un metaanálisis estadístico, y la alta frecuencia de valores \texttt{NR} en latencia CPU y FPR restringió la certeza \textit{GRADE} de QoS en vivo al nivel \textbf{BAJA}.
+    \item \textbf{Alcance pre-piloto de la propuesta:} el diseño dual en \texttt{ONNX Runtime} + \nolinkurl{NetfilterQueue/ipset} está estructurado para validarse en laboratorio aislado Linux de 4 nodos ($40$ corridas $\times$ $120\text{ s}$) antes de un piloto en tráfico universitario real.
+\end{enumerate}
+
+\section{Implicancias para Universidades, Investigadores y Oficinas de TI}
+
+Para las \textbf{oficinas de TI universitarias (OTIN)}, el principal hallazgo es que la protección activa frente a DoS/DDoS no exige licencias propietarias ni granjas de GPU: un gateway Linux convencional con \texttt{ONNX Runtime} e \texttt{ipset} es técnicamente viable siempre que se acompañe de umbralización adaptativa y TTL automático. Para la \textbf{comunidad investigadora}, resulta prioritario estandarizar el reporte obligatorio de FPR, latencia en CPU, particiones ciegas \textit{Zero-Day} y métricas de retención de caudal HTTP.

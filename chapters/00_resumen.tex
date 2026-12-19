@@ -1,0 +1,22 @@
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+\markboth{RESUMEN}{RESUMEN}
+
+\noindent\textbf{Antecedentes:} Los portales institucionales, sistemas de matrícula y aulas virtuales de las universidades públicas enfrentan una exposición creciente ante ataques de Denegación de Servicio (DoS) y Denegación de Servicio Distribuido (DDoS), tanto volumétricos (inundaciones SYN, UDP e ICMP) como sigilosos de capa de aplicación (\textit{Slowloris}). Las defensas basadas en firmas estáticas y umbrales fijos fallan ante variantes inéditas (\textit{Zero-Day}) y generan falsos positivos durante picos legítimos de demanda.
+
+\vspace{0.25cm}
+\noindent\textbf{Objetivo:} Sintetizar sistemáticamente la evidencia científica (2020--2026) sobre Sistemas de Prevención de Intrusiones (IPS) basados en modelos híbridos de aprendizaje profundo para la detección y mitigación automatizada de ataques DoS y DDoS, y evaluar su preparación operativa para el despliegue en entornos universitarios sobre servidores Linux estándar.
+
+\vspace{0.25cm}
+\noindent\textbf{Métodos:} Se ejecutó una revisión sistemática conforme a Kitchenham y Charters (2007) y PRISMA 2020 (Page et al., 2021) en IEEE Xplore, ScienceDirect y Lens.org (búsqueda del 18 de noviembre de 2026). De $1{,}036$ registros identificados se eliminaron $37$ duplicados, cribando $999$ registros únicos ($100$ IEEE Xplore, $100$ ScienceDirect y $799$ Lens.org). Se evaluaron $13$ textos completos con la rúbrica \texttt{QA1--QA6} y el semáforo de riesgo de sesgo \texttt{C1--C10}, aplicando síntesis narrativa \textit{SWiM} (Campbell et al., 2020), certeza \textit{GRADE} y una Matriz de Preparación Universitaria (0--20 puntos) con regla estricta \texttt{NR = 0}.
+
+\vspace{0.25cm}
+\noindent\textbf{Resultados:} Se incluyeron $10$ estudios primarios ($1.00\%$ de los $999$ únicos cribados), con calidad metodológica media de $5.40 / 6.00$ ($90.0\%$) y exactitud mediana de $99.71\%$ (rango: $98.00\%\text{--}99.99\%$). Los modelos híbridos alcanzan $96.77\%$ en ataques \textit{Zero-Day} y el umbral dinámico reduce la tasa de falsos positivos a $0\%$; sin embargo, ningún estudio previo integra de forma conjunta inferencia ligera en CPU, umbral móvil, bloqueo en kernel Linux y validación de Calidad de Servicio (QoS) web.
+
+\vspace{0.25cm}
+\noindent\textbf{Conclusiones:} La evidencia respalda con certeza alta la detección supervisada conocida y moderada la generalización \textit{Zero-Day}, pero evidencia una laguna crítica en despliegue vivo en Linux. Para cerrar esta brecha se propone una arquitectura dual (\texttt{1D-CNN-LSTM} + Autocodificador en \texttt{ONNX Runtime} $< 2\text{ ms}$) acoplada a \texttt{NetfilterQueue/ipset} en tiempo $\mathcal{O}(1)$ con bloqueo $< 3.0\text{ s}$, $\text{FPR} < 1.5\%$ y cumplimiento local de la Ley N.° 29733.
+
+\vspace{0.35cm}
+\begin{guiabox}{Palabras Clave}
+Sistema de prevención de intrusiones (IPS); ataques DoS y DDoS; aprendizaje profundo híbrido; 1D-CNN-LSTM; Autocodificador; revisión sistemática PRISMA 2020.
+\end{guiabox}
